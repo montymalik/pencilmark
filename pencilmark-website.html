@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PencilMark.store - Be Creative</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            animation: fadeInUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            letter-spacing: -2px;
+            animation: titleShift 6s ease-in-out infinite;
+        }
+
+        @keyframes titleShift {
+            0%, 100% { color: #ffffff; }
+            33% { color: #fbbf24; }
+            66% { color: #f687b3; }
+        }
+
+        .hero .slogan {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffeaa7, #a29bfe, #74b9ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow 4s linear infinite;
+        }
+
+        @keyframes rainbow {
+            to { background-position: 200% center; }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin: 20px 0;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffeaa7, #a29bfe, #74b9ff);
+            background-size: 200% auto;
+            animation: rainbow 4s linear infinite;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 3px solid white;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+        }
+
+        .scroll-arrow {
+            position: absolute;
+            bottom: 30px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Section Base */
+        section {
+            padding: 80px 20px;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Why Buy From Us Section */
+        .why-us {
+            background: linear-gradient(135deg, #e0e7ff 0%, #cffafe 100%);
+        }
+
+        .why-us h2 {
+            color: #4c51bf;
+        }
+
+        .why-us-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 3px solid #a5b4fc;
+        }
+
+        .why-us-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 15px;
+            border: 3px solid #cbd5e1;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        border-color 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .why-item:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            border-color: #818cf8;
+        }
+
+        .why-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .why-item:hover .why-icon {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        .why-item h3 {
+            font-size: 1.5rem;
+            color: #5a67d8;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .why-item p {
+            font-size: 1.05rem;
+            color: #475569;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+
+        /* Special Deal Section */
+        .deal {
+            background: linear-gradient(135deg, #fef5e7 0%, #ffe4e1 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .deal::before {
+            content: '🎉';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+        }
+
+        .deal h2 {
+            color: #e85d75;
+            font-size: 3.5rem;
+        }
+
+        .deal-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 8px 30px rgba(232, 93, 117, 0.2);
+            border: 5px dashed #e85d75;
+            position: relative;
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .deal-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #e85d75;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .deal-description {
+            font-size: 1.3rem;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        .deal-highlight {
+            background: #fff5f5;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #e85d75;
+        }
+
+        .deal-highlight p {
+            font-size: 1.1rem;
+            color: #2d3748;
+            font-weight: 700;
+        }
+
+        .deal-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.3);
+            margin-top: 20px;
+        }
+
+        .deal-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Features Section - Reworked */
+        .features {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .features h2 {
+            color: #d97706;
+        }
+
+        .features-intro {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #78350f;
+            font-weight: 700;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 3px solid #fbbf24;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        border-color 0.3s ease;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.15);
+            border-color: #f59e0b;
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #d97706;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4a5568;
+            line-height: 1.7;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: linear-gradient(135deg, #ddd6fe 0%, #e9d5ff 100%);
+        }
+
+        .pricing h2 {
+            color: #7c3aed;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+            border: 4px solid #c4b5fd;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        border-color 0.3s ease;
+            position: relative;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            border-color: #a78bfa;
+        }
+
+        .pricing-card.featured {
+            border-color: #f9a8d4;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: translateY(-15px) scale(1.08);
+        }
+
+        .pricing-card.platinum {
+            border-color: #c084fc;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .popular-badge {
+            right: 20px;
+            background: linear-gradient(135deg, #f9a8d4, #fbbf24);
+            color: white;
+        }
+
+        .premium-badge {
+            left: 20px;
+            background: linear-gradient(135deg, #c084fc, #7c3aed);
+            color: white;
+        }
+
+        .plan-name {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 25px;
+            color: #7c3aed;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 2px solid #f3f4f6;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+        }
+
+        .plan-features li:before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.4rem;
+            background: #d1fae5;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .buy-button {
+            display: block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #a78bfa, #c084fc);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            margin-top: 20px;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 15px rgba(167, 139, 250, 0.3);
+        }
+
+        .buy-button:hover {
+            transform: scale(1.08) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(167, 139, 250, 0.5);
+        }
+
+        /* Reviews Section */
+        .reviews {
+            background: linear-gradient(135deg, #fecaca 0%, #fed7aa 100%);
+        }
+
+        .reviews h2 {
+            color: #dc2626;
+        }
+
+        .reviews-display {
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .no-reviews {
+            font-size: 1.2rem;
+            color: #7c2d12;
+            font-weight: 700;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 3px solid #fca5a5;
+            text-align: left;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        border-color 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            border-color: #f87171;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-author {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #dc2626;
+            text-transform: uppercase;
+        }
+
+        .review-stars {
+            font-size: 1.3rem;
+            color: #f59e0b;
+        }
+
+        .review-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #374151;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* Review Form */
+        .add-review-section {
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+            border: 4px solid #f87171;
+        }
+
+        .add-review-section h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #dc2626;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #374151;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 3px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 600;
+            transition: border-color 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #dc2626;
+            box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+            transform: scale(1.01);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-review-button {
+            width: 100%;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #ef4444, #f87171);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .submit-review-button:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 8px 25px rgba(239, 68, 68, 0.5);
+        }
+
+        /* FAQ Section */
+        .faq {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            color: #1e40af;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border: 3px solid #93c5fd;
+            transition: box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .faq-item:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #1e293b;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: #f1f5f9;
+            color: #2563eb;
+        }
+
+        .faq-answer {
+            padding: 0 30px 25px 30px;
+            color: #334155;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .faq-toggle {
+            font-size: 1.8rem;
+            color: #2563eb;
+            font-weight: 900;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .hero .slogan {
+                font-size: 1.6rem;
+            }
+            .cta-button {
+                font-size: 1.2rem;
+                padding: 15px 40px;
+            }
+            h2 {
+                font-size: 2.2rem;
+            }
+            .deal-title {
+                font-size: 1.8rem;
+            }
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            .badge {
+                font-size: 0.75rem;
+                padding: 5px 15px;
+            }
+            .pricing-grid,
+            .reviews-grid,
+            .why-us-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>PencilMark.store</h1>
+            <p class="slogan">Be Creative</p>
+            <p class="hero-subtitle">
+                Premium Creative Tools • Professional Support • Unlimited Access
+            </p>
+            <a href="#deal" class="cta-button">See More!!</a>
+        </div>
+        <div class="scroll-arrow">↓</div>
+    </section>
+
+    <!-- Why Buy From Us Section -->
+    <section class="why-us" id="why-us">
+        <h2>Why Professionals Choose PencilMark</h2>
+        <div class="why-us-content">
+            <p style="font-size: 1.3rem; text-align: center; margin-bottom: 40px; color: #1e293b; font-weight: 700; line-height: 1.9;">
+                PencilMark gives you everything you need to succeed—premium creative tools, unlimited access, and real support from people who care about your work. No complicated setups, no hidden fees, just powerful tools that help you create better, faster.
+            </p>
+            <div class="why-us-grid">
+                <div class="why-item">
+                    <div class="why-icon">✏️</div>
+                    <h3>Professional-Grade Tools</h3>
+                    <p>Get instant access to premium pencils and creative tools designed by professionals, for professionals. Everything you need in one place.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">∞</div>
+                    <h3>Truly Unlimited Access</h3>
+                    <p>No usage limits. No restrictions. Create as much as you want with infinite coverage on all features—it's really unlimited.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">💰</div>
+                    <h3>Honest, Fair Pricing</h3>
+                    <p>What you see is what you pay. No surprise charges, no hidden fees, no confusing pricing. Simple plans that make sense.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🎁</div>
+                    <h3>Bonus Rewards Monthly</h3>
+                    <p>Premium and Platinum members get real physical stationary delivered every month—pens, markers, notebooks, and more creative supplies.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">💬</div>
+                    <h3>Real Human Support</h3>
+                    <p>Talk to actual people who understand your work. Get fast, helpful answers from our dedicated support team when you need help.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">⚡</div>
+                    <h3>Start Creating Instantly</h3>
+                    <p>No complicated setup or learning curve. Sign up and start creating within minutes. Our tools are built to be intuitive and easy to use.</p>
+                </div>
+            </div>
+            <div style="margin-top: 40px; text-align: center; padding: 30px; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 15px; border: 3px solid #fbbf24;">
+                <p style="font-size: 1.2rem; color: #92400e; font-weight: 800; line-height: 1.8; margin: 0;">
+                    💡 <strong>Bottom Line:</strong> PencilMark removes the barriers between you and your creative work. We handle the tools, support, and infrastructure so you can focus on what matters—creating amazing things.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Deal Section -->
+    <section class="deal" id="deal">
+        <h2>🎉 Limited Time Offer 🎉</h2>
+        <div class="deal-box">
+            <div class="deal-badge">SPECIAL DEAL</div>
+            <div class="deal-title">Get 1 Month FREE!</div>
+            <div class="deal-description">
+                Choose ANY subscription plan and get your first month completely FREE! No credit card required to start. Experience the full power of PencilMark risk-free!
+            </div>
+            <div class="deal-highlight">
+                <p>✨ Works with ALL plans: Bronze, Silver, Gold, and Platinum!</p>
+                <p>✨ Full access to all features during your free month!</p>
+                <p>✨ Cancel anytime, no questions asked!</p>
+                <p>✨ Limited time offer - Don't miss out!</p>
+            </div>
+            <a href="#pricing" class="deal-button">Claim Your Free Month!</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2>What Makes PencilMark Special</h2>
+        <p class="features-intro">
+            Discover the powerful features that make PencilMark the creative professional's choice. Everything you need to bring your ideas to life, all in one place.
+        </p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✏️</div>
+                <h3>Premium Tools</h3>
+                <p>Industry-leading creative tools designed by professionals, for professionals. Transform your workflow instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">∞</div>
+                <h3>Infinite Coverage</h3>
+                <p>No limits, no restrictions, no overage charges. Create freely without boundaries holding you back.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚀</div>
+                <h3>Instant Results</h3>
+                <p>Zero setup time. Start creating immediately with intuitive tools that deliver professional results from day one.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Monthly Rewards</h3>
+                <p>Premium members get exclusive bonus stationary delivered monthly. Fresh supplies to fuel your creativity.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Scale With You</h3>
+                <p>Upgrade seamlessly as you grow. Every plan supports your creative journey without interruption.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Expert Support</h3>
+                <p>Real help from real people. VIP priority support ensures you're never stuck or alone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2>Select Your Creative Potential</h2>
+        <div class="pricing-grid">
+            <!-- Bronze Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">BRONZE</div>
+                <ul class="plan-features">
+                    <li>2 Tickets per Week</li>
+                    <li>3 Premium Pencils</li>
+                    <li>Infinite Coverage</li>
+                    <li>Standard Support</li>
+                    <li>Core Features</li>
+                </ul>
+                <a href="#contact" class="buy-button">Get Bronze</a>
+            </div>
+
+            <!-- Silver Plan -->
+            <div class="pricing-card featured">
+                <div class="popular-badge badge">🔥 MOST POPULAR</div>
+                <div class="plan-name">SILVER</div>
+                <ul class="plan-features">
+                    <li>4 Tickets per Week</li>
+                    <li>5 Premium Pencils</li>
+                    <li>Infinite Coverage</li>
+                    <li>VIP Priority Support</li>
+                    <li>Advanced Features</li>
+                </ul>
+                <a href="#contact" class="buy-button">Get Silver</a>
+            </div>
+
+            <!-- Gold Plan -->
+            <div class="pricing-card">
+                <div class="plan-name">GOLD</div>
+                <ul class="plan-features">
+                    <li>10 Tickets per Week</li>
+                    <li>20 Premium Pencils</li>
+                    <li>Infinite Coverage</li>
+                    <li>VIP Support 24/7</li>
+                    <li>All Premium Features</li>
+                    <li>Priority Processing</li>
+                </ul>
+                <a href="#contact" class="buy-button">Get Gold</a>
+            </div>
+
+            <!-- Platinum Plan -->
+            <div class="pricing-card platinum">
+                <div class="premium-badge badge">👑 PREMIUM</div>
+                <div class="plan-name">PLATINUM</div>
+                <ul class="plan-features">
+                    <li>20 Tickets per Week</li>
+                    <li>Unlimited Pencils</li>
+                    <li>Infinite Coverage</li>
+                    <li>VIP Support 24/7</li>
+                    <li>Everything Included</li>
+                    <li>🎁 Monthly Bonus Stationary</li>
+                    <li>✨ Exclusive Perks & Gifts</li>
+                </ul>
+                <a href="#contact" class="buy-button">Get Platinum</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <h2>Customer Reviews</h2>
+        
+        <div class="reviews-display">
+            <p class="no-reviews" id="noReviews">Be the first to share your experience!</p>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+        </div>
+
+        <div class="add-review-section">
+            <h3>Share Your Experience</h3>
+            <form class="review-form" id="reviewForm">
+                <div class="form-group">
+                    <label for="reviewName">Your Name</label>
+                    <input type="text" id="reviewName" name="name" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewRating">Rating</label>
+                    <select id="reviewRating" name="rating" required>
+                        <option value="">Select rating</option>
+                        <option value="5">⭐⭐⭐⭐⭐ (5 stars)</option>
+                        <option value="4">⭐⭐⭐⭐ (4 stars)</option>
+                        <option value="3">⭐⭐⭐ (3 stars)</option>
+                        <option value="2">⭐⭐ (2 stars)</option>
+                        <option value="1">⭐ (1 star)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewText">Your Review</label>
+                    <textarea id="reviewText" name="review" required placeholder="Share your experience with PencilMark..." rows="5"></textarea>
+                </div>
+
+                <button type="submit" class="submit-review-button">Submit Review</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <h2>Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                What does "infinite coverage" mean?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Infinite coverage means unlimited access to all platform features with zero restrictions. Create, design, and collaborate without worrying about usage limits, overage fees, or hidden charges. Your subscription covers everything you need to succeed.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                How do tickets work?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Tickets give you access to premium features and priority processing each week. Use them for advanced projects, expedited services, or exclusive tools. They refresh weekly, ensuring you always have resources available when you need them most.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                How do I claim my free month?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Simply select any plan and sign up! Your first month is automatically FREE. No credit card required to start your trial. Experience full access to all features risk-free, and cancel anytime if it's not right for you.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                Can I upgrade my plan anytime?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Yes! Upgrade seamlessly at any time with no penalties or complicated processes. Simply select your new plan and you'll instantly gain access to all the enhanced features and benefits. Your transition is completely smooth.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                What are premium pencils?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Premium pencils are our powerful creative tools that unlock professional-grade capabilities. Each pencil represents a suite of advanced features designed to streamline your workflow and amplify your creative output dramatically.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">
+                What's included in monthly bonus stationary?
+                <span class="faq-toggle">+</span>
+            </div>
+            <div class="faq-answer">
+                Platinum members receive exclusive physical stationary items delivered monthly—premium pens, specialty markers, designer notebooks, and other high-quality creative supplies. It's our way of keeping your creative toolkit fresh and inspiring.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>&copy; 2025 PencilMark.store - BE CREATIVE</p>
+        <p style="margin-top: 15px; opacity: 0.9;">Join thousands of professionals transforming their creative workflow. Start today!</p>
+    </footer>
+
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                const toggle = this.querySelector('.faq-toggle');
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    toggle.textContent = '+';
+                } else {
+                    document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+                    document.querySelectorAll('.faq-toggle').forEach(t => t.textContent = '+');
+                    answer.style.display = 'block';
+                    toggle.textContent = '−';
+                }
+            });
+            question.nextElementSibling.style.display = 'none';
+        });
+
+        // Review System
+        const reviewsGrid = document.getElementById('reviewsGrid');
+        const noReviews = document.getElementById('noReviews');
+
+        function getReviews() {
+            const reviews = localStorage.getItem('pencilmarkReviews');
+            return reviews ? JSON.parse(reviews) : [];
+        }
+
+        function saveReviews(reviews) {
+            localStorage.setItem('pencilmarkReviews', JSON.stringify(reviews));
+        }
+
+        function getStarDisplay(rating) {
+            return '⭐'.repeat(parseInt(rating));
+        }
+
+        function formatDate(date) {
+            return new Date(date).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+        }
+
+        function displayReviews() {
+            const reviews = getReviews();
+            
+            if (reviews.length === 0) {
+                noReviews.style.display = 'block';
+                reviewsGrid.style.display = 'none';
+            } else {
+                noReviews.style.display = 'none';
+                reviewsGrid.style.display = 'grid';
+                reviewsGrid.innerHTML = '';
+                
+                reviews.reverse().forEach(review => {
+                    const reviewCard = document.createElement('div');
+                    reviewCard.className = 'review-card';
+                    reviewCard.innerHTML = `
+                        <div class="review-header">
+                            <div class="review-author">${review.name}</div>
+                            <div class="review-stars">${getStarDisplay(review.rating)}</div>
+                        </div>
+                        <p class="review-text">"${review.text}"</p>
+                        <p class="review-date">${formatDate(review.date)}</p>
+                    `;
+                    reviewsGrid.appendChild(reviewCard);
+                });
+            }
+        }
+
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('reviewName').value;
+            const rating = document.getElementById('reviewRating').value;
+            const text = document.getElementById('reviewText').value;
+            
+            const newReview = {
+                name: name,
+                rating: rating,
+                text: text,
+                date: new Date().toISOString()
+            };
+            
+            const reviews = getReviews();
+            reviews.push(newReview);
+            saveReviews(reviews);
+            
+            alert('Thank you for your review, ' + name + '! Your ' + rating + '-star review has been posted successfully! 🌟');
+            
+            this.reset();
+            displayReviews();
+            document.getElementById('reviews').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        displayReviews();
+
+        // Smooth scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const fadeInObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Animate feature cards
+        document.querySelectorAll('.feature-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = `opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.1}s, 
+                                     transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${index * 0.1}s`;
+            fadeInObserver.observe(card);
+        });
+
+        // Animate pricing cards
+        document.querySelectorAll('.pricing-card').forEach((card, index) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px) scale(0.95)';
+            card.style.transition = `opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.12}s, 
+                                     transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) ${index * 0.12}s`;
+            fadeInObserver.observe(card);
+        });
+
+        // Animate FAQ items
+        document.querySelectorAll('.faq-item').forEach((item, index) => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px)';
+            item.style.transition = `opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) ${index * 0.08}s, 
+                                     transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) ${index * 0.08}s`;
+            fadeInObserver.observe(item);
+        });
+    </script>
+</body>
+</html>
